@@ -1,0 +1,13 @@
+# Environnement et caches : se réinstallent (voir README).
+.venv/
+.cache/
+__pycache__/
+.DS_Store
+
+# Poids GNM et modèles de prédiction (3,3 Go) : se retéléchargent seuls.
+models/
+
+# Captures : seule celle d'exemple est versionnée. Les autres contiennent
+# des vidéos de visage, à ajouter à la main si on veut les garder ici.
+captures/*
+!captures/exemple-google/

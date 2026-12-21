@@ -1,0 +1,4 @@
+[submodule "vendor/gnm"]
+	path = vendor/gnm
+	url = https://github.com/google/gnm.git
+	ignore = untracked

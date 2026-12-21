@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNM Head</title>
+<script type="importmap">
+{"imports": {"three": "/static/vendor/three.module.min.js"}}
+</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view"></canvas>
+  <div id="link" title="Liaison avec le modèle"><span class="dot"></span><span id="link-text">connexion…</span></div>
+  <video id="clip" playsinline hidden></video>
+  <div id="player" hidden>
+    <button id="play" type="button" aria-label="Lecture">▶</button>
+    <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Image">
+    <output id="frame">0 / 0</output>
+    <label><input id="use-pose" type="checkbox" checked> Mouvements de tête</label>
+    <label><input id="use-identity" type="checkbox" checked> Visage capturé</label>
+    <button id="eject" type="button">Fermer</button>
+  </div>
+</main>
+
+<aside id="panel">
+  <header>
+    <h1>GNM Head</h1>
+    <nav role="tablist">
+      <button role="tab" data-tab="identity" aria-selected="true">Visage</button>
+      <button role="tab" data-tab="expression">Expression</button>
+      <button role="tab" data-tab="pose">Pose</button>
+      <button role="tab" data-tab="captures">Captures</button>
+    </nav>
+  </header>
+
+  <section data-panel="identity">
+    <div class="actions">
+      <select id="gender" aria-label="Genre"></select>
+      <select id="ethnicity" aria-label="Origine"></select>
+      <button id="sample-identity" type="button">Tirer un visage</button>
+      <button id="reset-identity" type="button" class="quiet">Neutre</button>
+    </div>
+    <div id="identity-sliders"></div>
+  </section>
+
+  <section data-panel="expression" hidden>
+    <div class="actions">
+      <div id="expression-presets" class="chips"></div>
+      <button id="reset-expression" type="button" class="quiet">Neutre</button>
+    </div>
+    <div id="expression-sliders"></div>
+  </section>
+
+  <section data-panel="pose" hidden>
+    <div class="actions">
+      <button id="reset-pose" type="button" class="quiet">Neutre</button>
+    </div>
+    <div id="pose-sliders"></div>
+  </section>
+
+  <section data-panel="captures" hidden>
+    <form id="upload">
+      <p class="hint">Filme ton visage de face, bien éclairé : dépose une vidéo ou enregistre-toi avec la webcam. Le calcul est long, de l'ordre de 25 min pour 10 s de vidéo : commence par un extrait court.</p>
+      <input id="upload-name" type="text" placeholder="Nom de la capture" autocomplete="off">
+      <label class="inline">Limiter à <input id="upload-seconds" type="number" min="1" step="1" placeholder="tout"> s</label>
+      <fieldset>
+        <legend>Depuis un fichier</legend>
+        <input id="upload-file" type="file" accept="video/*,.mov,.mp4,.m4v,.mkv,.avi,.webm" required>
+        <button type="submit">Lancer la capture</button>
+      </fieldset>
+      <fieldset>
+        <legend>Depuis la webcam</legend>
+        <video id="camera" muted playsinline hidden></video>
+        <div class="camera-actions">
+          <button id="camera-toggle" type="button">Ouvrir la webcam</button>
+          <button id="camera-record" type="button" class="primary" hidden>Enregistrer</button>
+          <output id="camera-time" hidden>0 s</output>
+        </div>
+      </fieldset>
+      <p id="upload-message" class="hint" role="status"></p>
+    </form>
+    <ul id="capture-list"></ul>
+  </section>
+</aside>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
